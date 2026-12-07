@@ -59,6 +59,7 @@ h2 { margin: 0 0 8px; font-size: 21px; font-weight: 700; color: var(--indigo); l
 .tile strong { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.2; color: var(--navy); }
 .panel-help .tile strong { font-size: 16.5px; }
 .tile small { display: block; font-size: 13px; line-height: 1.22; color: var(--muted); margin-top: 3px; max-width: 16ch; }
+.nowrap { white-space: nowrap; }
 
 svg.flow { display: block; width: 100%; height: auto; }
 .flow text { font-family: "Source Sans 3", "Myriad Pro", system-ui, sans-serif; }
@@ -141,8 +142,8 @@ footer { margin-top: auto; border-top: 3px solid var(--teal); padding-top: 10px;
       <h2>A Genomics eConsult can help you</h2>
       <div class="panel panel-help">
         <div class="tile"><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-sign"/></svg></span><strong>Decide if a genetics referral is needed</strong></div>
-        <div class="tile"><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-tube"/></svg></span><strong>Choose the right first-line genetic test</strong></div>
-        <div class="tile"><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-result"/></svg></span><strong>Interpret a genetic test result</strong></div>
+        <div class="tile"><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-tube"/></svg></span><strong>Choose the right <span class="nowrap">first-line</span> genetic test</strong></div>
+        <div class="tile"><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-result"/></svg></span><strong>Interpret a genetic <span class="nowrap">test result</span></strong></div>
         <div class="tile"><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-plan"/></svg></span><strong>Plan further evaluation or management</strong></div>
       </div>
     </section>
