@@ -67,3 +67,16 @@ python3 tools/render_brand_kit.py path/to/BarlowCondensed-SemiBold.ttf
 ```
 
 Barlow Condensed is free from Google Fonts.
+
+## Flyer
+
+`flyer/` holds the one-page Genomics eConsults flyer for health care providers. `flyer/index.html` is the flyer itself (open it in a browser, or print it to one letter-size page). Its header, everything above the green line, is `flyer/header.svg`, cut from the team's draft PDF so it stays exactly as drafted. `flyer/segment-econsult-flyer.pdf` is the printable copy and `flyer/segment-econsult-flyer.png` a preview.
+
+After editing `index.html`, rebuild the PDF and preview (needs Google Chrome):
+
+```bash
+pip install pymupdf segno
+python3 flyer/build_flyer.py
+```
+
+`--url` points the QR code and the printed web address somewhere new (for example once www.segment.econsults.io is live), and `--header path/to/draft.pdf` re-cuts the header from a new draft.

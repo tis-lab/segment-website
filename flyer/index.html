@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genomics eConsults Flyer</title>
+<meta name="claude:search" content="A one-page, letter-size flyer for health care providers about SEGMENT Genomics eConsults. It shows, with icons, what a genomics eConsult can help with and why to request one, plus a diagram of how a question travels from the clinic to a genetics expert by computer, fax or phone. It prints to one page.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE: a calm clinical handout, few words, one idea per icon.
+  IDEA: the printed letter-size flyer itself, shown as a sheet of paper on a desk.
+  PICTURE: two icon panels (what it helps with, why request it) and an information-flow diagram.
+  COLOUR and TYPE: the draft's teal line, indigo headings and navy titles; Source Sans 3, a close cousin of the draft's Myriad.
+  LAYOUT: the draft's header (header.svg) is kept exactly; everything under the green line is new. Prints to one page.
+*/
+:root { color-scheme: light dark; --bg: light-dark(#d8dde3, #191d22); --ink: light-dark(#1a1d21, #e6e9ed); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Source Sans 3", system-ui, sans-serif; overflow-x: clip; padding: 24px 16px 40px; display: flex; justify-content: center; }
+
+/* the sheet: always paper-white, in both themes */
+.sheet {
+  --teal: #3aa99e; --teal-ink: #23766e; --teal-tint: #e8f5f3;
+  --indigo: #131231; --navy: #1b3865; --navy-tint: #edf0f7;
+  --body: #231f20; --muted: #4c4e55;
+  flex: none; width: 816px; height: 1056px; position: relative; overflow: hidden;
+  background: #fff; color: var(--body); box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 12px 32px rgb(0 0 0 / .16);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.head { position: absolute; top: 0; left: 0; width: 816px; height: 224px; display: block; }
+.lower { position: absolute; top: 236px; left: 32px; right: 32px; bottom: 28px; display: flex; flex-direction: column; }
+svg.i { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+.what { margin: 0; display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 1.35; padding: 0 4px; }
+.what .dot { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--teal-tint); color: var(--teal-ink); display: grid; place-items: center; }
+.what .dot svg.i { width: 22px; height: 22px; }
+.what b { color: var(--indigo); }
+
+h2 { margin: 0 0 8px; font-size: 21px; font-weight: 700; color: var(--indigo); line-height: 1.15; }
+.block { margin-top: 16px; }
+
+.panel { border-radius: 16px; padding: 14px 12px; display: grid; gap: 8px; }
+.panel-help { background: var(--teal-tint); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.panel-why { background: var(--navy-tint); grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tile { display: grid; justify-items: center; align-content: start; text-align: center; gap: 8px; }
+.badge { width: 62px; height: 62px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+.badge svg.i { width: 32px; height: 32px; }
+.panel-help .badge { color: var(--teal-ink); box-shadow: inset 0 0 0 2px var(--teal); }
+.panel-why .badge { color: var(--navy); box-shadow: inset 0 0 0 2px var(--navy); }
+.tile strong { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.2; color: var(--navy); }
+.panel-help .tile strong { font-size: 16.5px; max-width: 16ch; }
+.tile small { display: block; font-size: 13px; line-height: 1.22; color: var(--muted); margin-top: 3px; max-width: 16ch; }
+
+svg.flow { display: block; width: 100%; height: auto; }
+.flow text { font-family: "Source Sans 3", "Myriad Pro", system-ui, sans-serif; }
+.flow .ico { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.flow .navy { stroke: var(--navy); }
+.flow .teal { stroke: var(--teal-ink); }
+.flow .white { stroke: #fff; stroke-width: 2.2; }
+.flow .node-navy { fill: #fff; stroke: var(--navy); stroke-width: 2.5; }
+.flow .node-teal { fill: #fff; stroke: var(--teal); stroke-width: 2.5; }
+.flow .group { fill: var(--navy-tint); }
+.flow .chan { fill: #fff; stroke: var(--navy); stroke-width: 1.5; }
+.flow .line-navy { fill: none; stroke: var(--navy); stroke-width: 2.2; }
+.flow .line-teal { fill: none; stroke: var(--teal-ink); stroke-width: 2.4; }
+.flow .pill { fill: var(--teal-ink); }
+.flow .t-title { font-size: 17px; font-weight: 700; fill: var(--navy); }
+.flow .t-sub { font-size: 13.5px; fill: var(--muted); }
+.flow .t-arrow { font-size: 13.5px; font-weight: 600; fill: var(--navy); }
+.flow .t-group { font-size: 12px; font-weight: 700; fill: var(--navy); }
+.flow .t-chan { font-size: 13.5px; font-weight: 600; fill: var(--navy); }
+.flow .t-pill { font-size: 14.5px; font-weight: 700; fill: #fff; }
+
+footer { margin-top: auto; border-top: 3px solid var(--teal); padding-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; }
+.contact { display: grid; gap: 8px; font-size: 15px; line-height: 1.3; }
+.contact p { margin: 0; display: flex; align-items: center; gap: 10px; }
+.contact .dot { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--teal-tint); color: var(--teal-ink); display: grid; place-items: center; }
+.contact .dot svg.i { width: 19px; height: 19px; }
+.contact b { color: var(--indigo); }
+.url { font-weight: 700; color: var(--teal-ink); }
+.ph { background: #fff1a8; padding: 0 4px; border-radius: 3px; }
+.qr { display: grid; justify-items: center; gap: 3px; font-size: 11.5px; color: var(--muted); }
+.qr svg { width: 80px; height: 80px; display: block; }
+
+@media print {
+  @page { size: letter; margin: 0; }
+  body { background: none; padding: 0; display: block; }
+  .sheet { box-shadow: none; zoom: 1 !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h9A1.5 1.5 0 0 1 15 5.5v5a1.5 1.5 0 0 1-1.5 1.5H8l-3.5 3v-3A1.5 1.5 0 0 1 3 10.5z"/><path d="M18 8.5h1.5A1.5 1.5 0 0 1 21 10v5a1.5 1.5 0 0 1-1.5 1.5v3l-3.5-3h-4.5A1.5 1.5 0 0 1 10 15v-1"/></symbol>
+    <symbol id="i-sign" viewBox="0 0 24 24"><path d="M12 2.5v19M9 21.5h6"/><path d="M12 4.5h6.5L21 7.25 18.5 10H12"/><path d="M12 12H5.5L3 14.75 5.5 17.5H12"/></symbol>
+    <symbol id="i-tube" viewBox="0 0 24 24"><path d="M7.5 2.75h9M9 2.75v14.5a3 3 0 0 0 6 0V2.75"/><path d="M9 12h6"/><path d="M11.5 15.5h.01M13 17.5h.01"/></symbol>
+    <symbol id="i-result" viewBox="0 0 24 24"><path d="M13.5 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21H11"/><path d="M13.5 3 19 8.5V11"/><path d="M13.5 3v5.5H19"/><path d="M8 12h4M8 15.5h2.5"/><circle cx="16" cy="16" r="3.2"/><path d="m18.4 18.4 2.6 2.6"/></symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="m8.5 11.5 1.5 1.5 2.5-2.5M14.5 12h2M8.5 16.5l1.5 1.5 2.5-2.5M14.5 17h2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2.5M10 2.5h4M12 2.5V6M18 6.5l1.5-1.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s-6.5-5.7-6.5-11.2a6.5 6.5 0 0 1 13 0c0 5.5-6.5 11.2-6.5 11.2z"/><circle cx="12" cy="10.3" r="2.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+    <symbol id="i-clinic" viewBox="0 0 24 24"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.8 9.3v11.2h12.4V9.3"/><path d="M12 11.5v5M9.5 14h5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 19 5.6v5.6c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V5.6z"/><rect x="9.3" y="11" width="5.4" height="4.6" rx="0.8"/><path d="M10.5 11V9.6a1.5 1.5 0 0 1 3 0V11"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.6"/><path d="M4.5 21v-1.5a5.5 5.5 0 0 1 5.5-5.5h4a5.5 5.5 0 0 1 5.5 5.5V21"/><path d="M9 14.3v2.2a3 3 0 0 0 6 0v-2.2"/><circle cx="15" cy="17.6" r=".9"/></symbol>
+    <symbol id="i-expert" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.6"/><path d="M4.5 21v-1.5a5.5 5.5 0 0 1 5.5-5.5h4a5.5 5.5 0 0 1 5.5 5.5V21"/><path d="M10.3 15v5.2M13.7 15v5.2M10.3 16.6h3.4M10.3 18.6h3.4"/></symbol>
+    <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8.5 20h7M12 16v4"/></symbol>
+    <symbol id="i-fax" viewBox="0 0 24 24"><path d="M7 10V3.5h7.5L17 6v4"/><rect x="3" y="10" width="18" height="10" rx="2"/><rect x="13" y="12.8" width="5" height="2.6" rx=".5"/><path d="M6.5 13.5h.01M9.5 13.5h.01M6.5 16.8h.01M9.5 16.8h.01"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.2 3.5h3.3l1.7 4.2-2.1 1.3a11.5 11.5 0 0 0 6.9 6.9l1.3-2.1 4.2 1.7v3.3a1.6 1.6 0 0 1-1.7 1.6A16.5 16.5 0 0 1 3.6 5.2a1.6 1.6 0 0 1 1.6-1.7z"/></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9.5a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4A1.5 1.5 0 0 1 4 15z"/><path d="m8.5 10.3 2.3 2.3 4.7-4.7"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+  </defs>
+</svg>
+
+<article class="sheet" id="sheet">
+  <!-- Header kept exactly from the draft (UNC eConsults overview draft 20261117.pdf): logo, title box, tagline, green line -->
+  <img class="head" src="header.svg" alt="SEGMENT, SouthEastern Genomic Medicine Econsult NeTwork. Genomics eConsults for health care providers. The SEGMENT consortium connects you with genomic medicine expertise across Georgia, South Carolina, and North Carolina, without waiting for an appointment.">
+
+  <main class="lower">
+    <p class="what">
+      <span class="dot"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span>
+      <span><b>What is it?</b> A secure, written consult: you ask about a specific patient, and a SEGMENT geneticist or genetic counselor replies with recommendations.</span>
+    </p>
+
+    <section class="block">
+      <h2>A Genomics eConsult can help you</h2>
+      <div class="panel panel-help">
+        <div class="tile"><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-sign"/></svg></span><strong>Decide if a genetics referral is needed</strong></div>
+        <div class="tile"><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-tube"/></svg></span><strong>Choose the right first-line genetic test</strong></div>
+        <div class="tile"><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-result"/></svg></span><strong>Interpret a genetic test result</strong></div>
+        <div class="tile"><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-plan"/></svg></span><strong>Plan further evaluation or management</strong></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Why request a Genomics eConsult?</h2>
+      <div class="panel panel-why">
+        <div class="tile"><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><div><strong>Faster answers</strong><small>Timely clinical decisions</small></div></div>
+        <div class="tile"><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><div><strong>Better patient access</strong><small>No travel or wait for a referral visit</small></div></div>
+        <div class="tile"><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg></span><div><strong>Better testing</strong><small>The right test the first time</small></div></div>
+        <div class="tile"><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-clinic"/></svg></span><div><strong>Care stays local</strong><small>Manage patients in your practice</small></div></div>
+        <div class="tile"><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><div><strong>Secure</strong><small>Documented for continuity of care</small></div></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>How eConsults work</h2>
+      <svg class="flow" viewBox="0 0 752 164" role="img" aria-label="Your clinic sends a question and patient records by computer, fax or phone to a SEGMENT geneticist or genetic counselor, who sends written recommendations back to your clinic.">
+        <defs>
+          <marker id="ah-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1b3865"/></marker>
+          <marker id="ah-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#23766e"/></marker>
+        </defs>
+
+        <text class="t-title" x="98" y="16" text-anchor="middle">Your clinic</text>
+        <text class="t-sub" x="98" y="32" text-anchor="middle">Referring clinician</text>
+        <circle class="node-navy" cx="98" cy="76" r="34"/>
+        <use class="ico navy" href="#i-person" x="80" y="58" width="36" height="36"/>
+
+        <path class="line-navy" d="M136 76 H246" marker-end="url(#ah-navy)"/>
+        <text class="t-arrow" x="191" y="66" text-anchor="middle">Question</text>
+        <text class="t-arrow" x="191" y="95" text-anchor="middle">+ records</text>
+
+        <text class="t-group" x="376" y="32" text-anchor="middle">Send it by</text>
+        <rect class="group" x="252" y="40" width="248" height="84" rx="18"/>
+        <circle class="chan" cx="300" cy="72" r="21"/><use class="ico navy" href="#i-pc" x="288" y="60" width="24" height="24"/>
+        <circle class="chan" cx="376" cy="72" r="21"/><use class="ico navy" href="#i-fax" x="364" y="60" width="24" height="24"/>
+        <circle class="chan" cx="452" cy="72" r="21"/><use class="ico navy" href="#i-phone" x="440" y="60" width="24" height="24"/>
+        <text class="t-chan" x="300" y="111" text-anchor="middle">Computer</text>
+        <text class="t-chan" x="376" y="111" text-anchor="middle">Fax</text>
+        <text class="t-chan" x="452" y="111" text-anchor="middle">Phone</text>
+
+        <path class="line-navy" d="M506 76 H616" marker-end="url(#ah-navy)"/>
+
+        <text class="t-title" x="654" y="16" text-anchor="middle">SEGMENT expert</text>
+        <text class="t-sub" x="654" y="32" text-anchor="middle">Geneticist or genetic counselor</text>
+        <circle class="node-teal" cx="654" cy="76" r="34"/>
+        <use class="ico teal" href="#i-expert" x="636" y="58" width="36" height="36"/>
+
+        <path class="line-teal" d="M654 111 C654 158 98 158 98 113" marker-end="url(#ah-teal)"/>
+        <rect class="pill" x="246" y="133" width="260" height="26" rx="13"/>
+        <use class="ico white" href="#i-reply" x="260" y="137" width="18" height="18"/>
+        <text class="t-pill" x="386" y="151" text-anchor="middle">Written recommendations</text>
+      </svg>
+    </section>
+
+    <footer>
+      <div class="contact">
+        <p><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span><span><b>Learn more or request an eConsult:</b> <span class="url" id="site-url">tis-lab.github.io/segment-website</span></span></p>
+        <p><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span><span><b>Questions?</b> <span class="ph">[email address or phone number]</span></span></p>
+      </div>
+      <div class="qr"><!-- qr:start --><svg viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code for https://tis-lab.github.io/segment-website/" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#131231" d="M4 4.5h7m1 0h2m2 0h3m3 0h1m1 0h1m1 0h7m-29 1h1m5 0h1m1 0h2m4 0h1m1 0h2m1 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m2 0h1m2 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m3 0h1m3 0h2m1 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h5m1 0h2m2 0h1m-20 1h1m2 0h7m4 0h2m1 0h1m1 0h3m2 0h1m1 0h3m-29 1h1m1 0h1m1 0h1m3 0h3m2 0h3m1 0h3m3 0h2m1 0h2m-25 1h8m1 0h1m1 0h3m3 0h1m1 0h1m1 0h1m1 0h1m-27 1h1m1 0h3m2 0h1m2 0h2m2 0h1m2 0h1m4 0h1m2 0h1m2 0h1m-28 1h2m1 0h1m1 0h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h2m4 0h1m-29 1h2m3 0h1m1 0h3m1 0h3m1 0h1m1 0h2m3 0h1m1 0h5m-26 1h2m1 0h1m2 0h2m2 0h5m1 0h1m1 0h3m2 0h1m1 0h1m-29 1h1m1 0h1m6 0h1m1 0h2m1 0h1m6 0h2m1 0h1m1 0h1m1 0h1m-27 1h1m1 0h5m3 0h2m1 0h2m8 0h1m-26 1h1m2 0h2m3 0h1m3 0h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h2m-28 1h3m1 0h1m1 0h5m2 0h1m1 0h2m1 0h2m1 0h2m1 0h2m2 0h1m-29 1h3m1 0h1m3 0h2m3 0h1m1 0h2m2 0h2m1 0h1m2 0h2m-27 1h2m1 0h4m1 0h1m2 0h2m3 0h2m2 0h8m-20 1h8m2 0h1m1 0h1m3 0h2m-26 1h7m1 0h1m1 0h4m1 0h3m1 0h2m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h6m2 0h7m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h3m1 0h1m9 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m1 0h2m1 0h1m3 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m2 0h4m8 0h1m2 0h3m1 0h1m-29 1h7m1 0h2m9 0h4m1 0h2"/></svg><!-- qr:end --><span>Scan for the website</span></div>
+    </footer>
+  </main>
+</article>
+
+<script>
+{
+  // Fit the letter-size sheet to narrow screens; printing always uses full size.
+  const sheet = document.getElementById('sheet');
+  const fit = () => { sheet.style.zoom = Math.min(1, (window.innerWidth - 32) / 816).toFixed(3); };
+  fit();
+  window.addEventListener('resize', fit);
+}
+</script>
+</body>
+</html>
