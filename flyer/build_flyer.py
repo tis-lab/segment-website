@@ -33,7 +33,7 @@ def set_url(url):
     qr = segno.make(url, error="m")
     # omitsize gives a viewBox and no width/height, so CSS can scale it
     svg = qr.svg_inline(scale=1, border=4, dark="#131231", light="#ffffff", omitsize=True)
-    svg = svg.replace("<svg ", '<svg shape-rendering="crispEdges" role="img" aria-label="QR code for ' + url + '" ', 1)
+    svg = svg.replace(' class="segno"', ' shape-rendering="crispEdges" role="img" aria-label="QR code for ' + url + '" class="segno"', 1)
     html = PAGE.read_text(encoding="utf-8")
     html, n = re.subn(r"<!-- qr:start -->.*?<!-- qr:end -->", lambda m: f"<!-- qr:start -->{svg}<!-- qr:end -->", html, flags=re.S)
     assert n == 1, "QR markers not found in index.html"

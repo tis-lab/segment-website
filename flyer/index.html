@@ -33,6 +33,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Sour
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
 .head { position: absolute; top: 0; left: 0; width: 816px; height: 224px; display: block; }
+/* title box: live text so it shares the sheet's font and color tokens (same box position as the draft) */
+.title-box { position: absolute; left: 321px; top: 46px; width: 461px; height: 91px; border-radius: 8px; background: var(--navy); color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.title-box h1 { margin: 0; font-size: 45px; font-weight: 700; line-height: 1.05; white-space: nowrap; }
+.title-box p { margin: 3px 0 0; font-size: 20px; font-weight: 600; line-height: 1.2; color: var(--teal-tint); }
 .lower { position: absolute; top: 236px; left: 32px; right: 32px; bottom: 28px; display: flex; flex-direction: column; }
 svg.i { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block; }
 
@@ -120,7 +124,12 @@ footer { margin-top: auto; border-top: 3px solid var(--teal); padding-top: 10px;
 
 <article class="sheet" id="sheet">
   <!-- Header kept exactly from the draft (UNC eConsults overview draft 20261117.pdf): logo, title box, tagline, green line -->
-  <img class="head" src="header.svg" alt="SEGMENT, SouthEastern Genomic Medicine Econsult NeTwork. Genomics eConsults for health care providers. The SEGMENT consortium connects you with genomic medicine expertise across Georgia, South Carolina, and North Carolina, without waiting for an appointment.">
+  <img class="head" src="header.svg" alt="SEGMENT, SouthEastern Genomic Medicine Econsult NeTwork. The SEGMENT consortium connects you with genomic medicine expertise across Georgia, South Carolina, and North Carolina, without waiting for an appointment.">
+
+  <header class="title-box">
+    <h1>Genomics eConsults</h1>
+    <p>For Health Care Providers</p>
+  </header>
 
   <main class="lower">
     <p class="what">
@@ -151,7 +160,7 @@ footer { margin-top: auto; border-top: 3px solid var(--teal); padding-top: 10px;
 
     <section class="block">
       <h2>How eConsults work</h2>
-      <svg class="flow" viewBox="0 0 752 196" role="img" aria-label="Your clinic sends a question and patient records to a SEGMENT geneticist or genetic counselor by any one of three routes: computer, fax or phone. Written recommendations come back to your clinic.">
+      <svg class="flow" viewBox="0 0 752 196" role="img" aria-label="Your clinic sends a question and patient records to a SEGMENT geneticist or genetic counselor by any one of three routes: computer, fax or phone. Written recommendations come back from the expert to your clinic.">
         <defs>
           <marker id="ah-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1b3865"/></marker>
           <marker id="ah-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#23766e"/></marker>
@@ -181,9 +190,10 @@ footer { margin-top: auto; border-top: 3px solid var(--teal); padding-top: 10px;
         <use class="ico teal" href="#i-expert" x="636" y="78" width="36" height="36"/>
 
         <path class="line-teal" d="M654 130 V164 Q654 178 640 178 H112 Q98 178 98 164 V133" marker-end="url(#ah-teal)"/>
-        <rect class="pill" x="246" y="165" width="260" height="26" rx="13"/>
-        <use class="ico white" href="#i-reply" x="260" y="169" width="18" height="18"/>
-        <text class="t-pill" x="386" y="183" text-anchor="middle">Written recommendations</text>
+        <circle class="pill" cx="654" cy="130" r="4.5"/>
+        <rect class="pill" x="216" y="165" width="340" height="26" rx="13"/>
+        <use class="ico white" href="#i-reply" x="230" y="169" width="18" height="18"/>
+        <text class="t-pill" x="397" y="183" text-anchor="middle">Written recommendations from expert</text>
       </svg>
     </section>
 
@@ -192,7 +202,7 @@ footer { margin-top: auto; border-top: 3px solid var(--teal); padding-top: 10px;
         <p><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span><span><b>Learn more or request an eConsult:</b> <span class="url" id="site-url">tis-lab.github.io/segment-website</span></span></p>
         <p><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span><span><b>Questions?</b> <span class="ph">[email address or phone number]</span></span></p>
       </div>
-      <div class="qr"><!-- qr:start --><svg shape-rendering="crispEdges" role="img" aria-label="QR code for https://tis-lab.github.io/segment-website/" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#131231" d="M4 4.5h7m1 0h2m2 0h3m3 0h1m1 0h1m1 0h7m-29 1h1m5 0h1m1 0h2m4 0h1m1 0h2m1 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m2 0h1m2 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m3 0h1m3 0h2m1 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h5m1 0h2m2 0h1m-20 1h1m2 0h7m4 0h2m1 0h1m1 0h3m2 0h1m1 0h3m-29 1h1m1 0h1m1 0h1m3 0h3m2 0h3m1 0h3m3 0h2m1 0h2m-25 1h8m1 0h1m1 0h3m3 0h1m1 0h1m1 0h1m1 0h1m-27 1h1m1 0h3m2 0h1m2 0h2m2 0h1m2 0h1m4 0h1m2 0h1m2 0h1m-28 1h2m1 0h1m1 0h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h2m4 0h1m-29 1h2m3 0h1m1 0h3m1 0h3m1 0h1m1 0h2m3 0h1m1 0h5m-26 1h2m1 0h1m2 0h2m2 0h5m1 0h1m1 0h3m2 0h1m1 0h1m-29 1h1m1 0h1m6 0h1m1 0h2m1 0h1m6 0h2m1 0h1m1 0h1m1 0h1m-27 1h1m1 0h5m3 0h2m1 0h2m8 0h1m-26 1h1m2 0h2m3 0h1m3 0h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h2m-28 1h3m1 0h1m1 0h5m2 0h1m1 0h2m1 0h2m1 0h2m1 0h2m2 0h1m-29 1h3m1 0h1m3 0h2m3 0h1m1 0h2m2 0h2m1 0h1m2 0h2m-27 1h2m1 0h4m1 0h1m2 0h2m3 0h2m2 0h8m-20 1h8m2 0h1m1 0h1m3 0h2m-26 1h7m1 0h1m1 0h4m1 0h3m1 0h2m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h6m2 0h7m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h3m1 0h1m9 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m1 0h2m1 0h1m3 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m2 0h4m8 0h1m2 0h3m1 0h1m-29 1h7m1 0h2m9 0h4m1 0h2"/></svg><!-- qr:end --><span>Scan for the website</span></div>
+      <div class="qr"><!-- qr:start --><svg viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code for https://tis-lab.github.io/segment-website/" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#131231" d="M4 4.5h7m1 0h2m2 0h3m3 0h1m1 0h1m1 0h7m-29 1h1m5 0h1m1 0h2m4 0h1m1 0h2m1 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m2 0h1m2 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m3 0h1m3 0h2m1 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h5m1 0h2m2 0h1m-20 1h1m2 0h7m4 0h2m1 0h1m1 0h3m2 0h1m1 0h3m-29 1h1m1 0h1m1 0h1m3 0h3m2 0h3m1 0h3m3 0h2m1 0h2m-25 1h8m1 0h1m1 0h3m3 0h1m1 0h1m1 0h1m1 0h1m-27 1h1m1 0h3m2 0h1m2 0h2m2 0h1m2 0h1m4 0h1m2 0h1m2 0h1m-28 1h2m1 0h1m1 0h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h2m4 0h1m-29 1h2m3 0h1m1 0h3m1 0h3m1 0h1m1 0h2m3 0h1m1 0h5m-26 1h2m1 0h1m2 0h2m2 0h5m1 0h1m1 0h3m2 0h1m1 0h1m-29 1h1m1 0h1m6 0h1m1 0h2m1 0h1m6 0h2m1 0h1m1 0h1m1 0h1m-27 1h1m1 0h5m3 0h2m1 0h2m8 0h1m-26 1h1m2 0h2m3 0h1m3 0h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h2m-28 1h3m1 0h1m1 0h5m2 0h1m1 0h2m1 0h2m1 0h2m1 0h2m2 0h1m-29 1h3m1 0h1m3 0h2m3 0h1m1 0h2m2 0h2m1 0h1m2 0h2m-27 1h2m1 0h4m1 0h1m2 0h2m3 0h2m2 0h8m-20 1h8m2 0h1m1 0h1m3 0h2m-26 1h7m1 0h1m1 0h4m1 0h3m1 0h2m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h6m2 0h7m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h3m1 0h1m9 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m1 0h2m1 0h1m3 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m2 0h4m8 0h1m2 0h3m1 0h1m-29 1h7m1 0h2m9 0h4m1 0h2"/></svg><!-- qr:end --><span>Scan for the website</span></div>
     </footer>
   </main>
 </article>
