@@ -31,9 +31,9 @@ CUT_PT = 168  # the draft's 3pt green line is centered 164.7pt from the top; kee
 def set_url(url):
     """Rewrite the QR code and the printed web address in index.html."""
     qr = segno.make(url, error="m")
-    size = qr.symbol_size(scale=1, border=4)[0]
+    # omitsize gives a viewBox and no width/height, so CSS can scale it
     svg = qr.svg_inline(scale=1, border=4, dark="#131231", light="#ffffff", omitsize=True)
-    svg = svg.replace("<svg ", f'<svg viewBox="0 0 {size} {size}" shape-rendering="crispEdges" role="img" aria-label="QR code for {url}" ', 1)
+    svg = svg.replace("<svg ", '<svg shape-rendering="crispEdges" role="img" aria-label="QR code for ' + url + '" ', 1)
     html = PAGE.read_text(encoding="utf-8")
     html, n = re.subn(r"<!-- qr:start -->.*?<!-- qr:end -->", lambda m: f"<!-- qr:start -->{svg}<!-- qr:end -->", html, flags=re.S)
     assert n == 1, "QR markers not found in index.html"
