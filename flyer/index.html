@@ -42,7 +42,7 @@ svg.i { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-widt
 .what b { color: var(--indigo); }
 
 h2 { margin: 0 0 8px; font-size: 21px; font-weight: 700; color: var(--indigo); line-height: 1.15; }
-.block { margin-top: 16px; }
+.block { margin-top: 13px; }
 
 .panel { border-radius: 16px; padding: 14px 12px; display: grid; gap: 8px; }
 .panel-help { background: var(--teal-tint); grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -53,7 +53,7 @@ h2 { margin: 0 0 8px; font-size: 21px; font-weight: 700; color: var(--indigo); l
 .panel-help .badge { color: var(--teal-ink); box-shadow: inset 0 0 0 2px var(--teal); }
 .panel-why .badge { color: var(--navy); box-shadow: inset 0 0 0 2px var(--navy); }
 .tile strong { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.2; color: var(--navy); }
-.panel-help .tile strong { font-size: 16.5px; max-width: 16ch; }
+.panel-help .tile strong { font-size: 16.5px; }
 .tile small { display: block; font-size: 13px; line-height: 1.22; color: var(--muted); margin-top: 3px; max-width: 16ch; }
 
 svg.flow { display: block; width: 100%; height: auto; }
@@ -76,7 +76,7 @@ svg.flow { display: block; width: 100%; height: auto; }
 .flow .t-chan { font-size: 13.5px; font-weight: 600; fill: var(--navy); }
 .flow .t-pill { font-size: 14.5px; font-weight: 700; fill: #fff; }
 
-footer { margin-top: auto; border-top: 3px solid var(--teal); padding-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; }
+footer { margin-top: auto; border-top: 3px solid var(--teal); padding-top: 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; }
 .contact { display: grid; gap: 8px; font-size: 15px; line-height: 1.3; }
 .contact p { margin: 0; display: flex; align-items: center; gap: 10px; }
 .contact .dot { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--teal-tint); color: var(--teal-ink); display: grid; place-items: center; }
@@ -85,7 +85,7 @@ footer { margin-top: auto; border-top: 3px solid var(--teal); padding-top: 12px;
 .url { font-weight: 700; color: var(--teal-ink); }
 .ph { background: #fff1a8; padding: 0 4px; border-radius: 3px; }
 .qr { display: grid; justify-items: center; gap: 3px; font-size: 11.5px; color: var(--muted); }
-.qr svg { width: 80px; height: 80px; display: block; }
+.qr svg { width: 70px; height: 70px; display: block; }
 
 @media print {
   @page { size: letter; margin: 0; }
@@ -151,41 +151,39 @@ footer { margin-top: auto; border-top: 3px solid var(--teal); padding-top: 12px;
 
     <section class="block">
       <h2>How eConsults work</h2>
-      <svg class="flow" viewBox="0 0 752 164" role="img" aria-label="Your clinic sends a question and patient records by computer, fax or phone to a SEGMENT geneticist or genetic counselor, who sends written recommendations back to your clinic.">
+      <svg class="flow" viewBox="0 0 752 196" role="img" aria-label="Your clinic sends a question and patient records to a SEGMENT geneticist or genetic counselor by any one of three routes: computer, fax or phone. Written recommendations come back to your clinic.">
         <defs>
           <marker id="ah-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1b3865"/></marker>
           <marker id="ah-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#23766e"/></marker>
         </defs>
 
         <text class="t-title" x="98" y="16" text-anchor="middle">Your clinic</text>
-        <text class="t-sub" x="98" y="32" text-anchor="middle">Referring clinician</text>
-        <circle class="node-navy" cx="98" cy="76" r="34"/>
-        <use class="ico navy" href="#i-person" x="80" y="58" width="36" height="36"/>
+        <text class="t-sub" x="98" y="32" text-anchor="middle">Question + patient records</text>
+        <circle class="node-navy" cx="98" cy="96" r="34"/>
+        <use class="ico navy" href="#i-person" x="80" y="78" width="36" height="36"/>
 
-        <path class="line-navy" d="M136 76 H246" marker-end="url(#ah-navy)"/>
-        <text class="t-arrow" x="191" y="66" text-anchor="middle">Question</text>
-        <text class="t-arrow" x="191" y="95" text-anchor="middle">+ records</text>
-
-        <text class="t-group" x="376" y="32" text-anchor="middle">Send it by</text>
-        <rect class="group" x="252" y="40" width="248" height="84" rx="18"/>
-        <circle class="chan" cx="300" cy="72" r="21"/><use class="ico navy" href="#i-pc" x="288" y="60" width="24" height="24"/>
-        <circle class="chan" cx="376" cy="72" r="21"/><use class="ico navy" href="#i-fax" x="364" y="60" width="24" height="24"/>
-        <circle class="chan" cx="452" cy="72" r="21"/><use class="ico navy" href="#i-phone" x="440" y="60" width="24" height="24"/>
-        <text class="t-chan" x="300" y="111" text-anchor="middle">Computer</text>
-        <text class="t-chan" x="376" y="111" text-anchor="middle">Fax</text>
-        <text class="t-chan" x="452" y="111" text-anchor="middle">Phone</text>
-
-        <path class="line-navy" d="M506 76 H616" marker-end="url(#ah-navy)"/>
+        <!-- the three routes are alternatives: one line fans out to each and they rejoin at the expert -->
+        <text class="t-group" x="376" y="24" text-anchor="middle">Send it by any one</text>
+        <rect class="group" x="284" y="34" width="184" height="124" rx="16"/>
+        <path class="line-navy" d="M132 96 H162 C202 96 202 58 242 58 H292" marker-end="url(#ah-navy)"/>
+        <path class="line-navy" d="M132 96 H292" marker-end="url(#ah-navy)"/>
+        <path class="line-navy" d="M132 96 H162 C202 96 202 134 242 134 H292" marker-end="url(#ah-navy)"/>
+        <path class="line-navy" d="M456 58 H480 C520 58 520 96 560 96 H616" marker-end="url(#ah-navy)"/>
+        <path class="line-navy" d="M456 96 H616" marker-end="url(#ah-navy)"/>
+        <path class="line-navy" d="M456 134 H480 C520 134 520 96 560 96 H616" marker-end="url(#ah-navy)"/>
+        <rect class="chan" x="296" y="43" width="160" height="30" rx="15"/><use class="ico navy" href="#i-pc" x="308" y="48" width="20" height="20"/><text class="t-chan" x="338" y="63">Computer</text>
+        <rect class="chan" x="296" y="81" width="160" height="30" rx="15"/><use class="ico navy" href="#i-fax" x="308" y="86" width="20" height="20"/><text class="t-chan" x="338" y="101">Fax</text>
+        <rect class="chan" x="296" y="119" width="160" height="30" rx="15"/><use class="ico navy" href="#i-phone" x="308" y="124" width="20" height="20"/><text class="t-chan" x="338" y="139">Phone</text>
 
         <text class="t-title" x="654" y="16" text-anchor="middle">SEGMENT expert</text>
         <text class="t-sub" x="654" y="32" text-anchor="middle">Geneticist or genetic counselor</text>
-        <circle class="node-teal" cx="654" cy="76" r="34"/>
-        <use class="ico teal" href="#i-expert" x="636" y="58" width="36" height="36"/>
+        <circle class="node-teal" cx="654" cy="96" r="34"/>
+        <use class="ico teal" href="#i-expert" x="636" y="78" width="36" height="36"/>
 
-        <path class="line-teal" d="M654 110 V132 Q654 146 640 146 H112 Q98 146 98 132 V113" marker-end="url(#ah-teal)"/>
-        <rect class="pill" x="246" y="133" width="260" height="26" rx="13"/>
-        <use class="ico white" href="#i-reply" x="260" y="137" width="18" height="18"/>
-        <text class="t-pill" x="386" y="151" text-anchor="middle">Written recommendations</text>
+        <path class="line-teal" d="M654 130 V164 Q654 178 640 178 H112 Q98 178 98 164 V133" marker-end="url(#ah-teal)"/>
+        <rect class="pill" x="246" y="165" width="260" height="26" rx="13"/>
+        <use class="ico white" href="#i-reply" x="260" y="169" width="18" height="18"/>
+        <text class="t-pill" x="386" y="183" text-anchor="middle">Written recommendations</text>
       </svg>
     </section>
 
